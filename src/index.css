@@ -133,6 +133,7 @@ img {
 }
 
 .slide {
+  position: absolute;
   max-width: 88vw;
   max-height: 82vh;
   object-fit: contain;
@@ -149,12 +150,40 @@ img {
   object-fit: contain;
 }
 
-.fade-in {
-  animation: fadeIn 0.7s ease both;
+.slide-enter-forward {
+  animation: slideInForward 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.fade-out {
-  animation: fadeOut 0.7s ease both;
+.slide-enter-backward {
+  animation: slideInBackward 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-exit-forward {
+  animation: slideOutForward 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-exit-backward {
+  animation: slideOutBackward 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInForward {
+  from { opacity: 0.65; transform: translateX(4vw); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInBackward {
+  from { opacity: 0.65; transform: translateX(-4vw); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutForward {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-4vw); }
+}
+
+@keyframes slideOutBackward {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(4vw); }
 }
 
 @keyframes fadeIn {
@@ -162,9 +191,13 @@ img {
   to { opacity: 1; }
 }
 
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter-forward,
+  .slide-enter-backward,
+  .slide-exit-forward,
+  .slide-exit-backward {
+    animation-duration: 0.01ms;
+  }
 }
 
 .slide-toolbar {

@@ -10,6 +10,7 @@ export default function Slideshow() {
 
   const [index, setIndex] = useState(getIndex);
   const [prevIndex, setPrevIndex] = useState(null);
+  const [direction, setDirection] = useState(1);
   const [view, setView] = useState("single"); // "single" | "grid"
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function Slideshow() {
     return () => window.removeEventListener("hashchange", onHash);
   }, [index, view]);
 
-  // preload next image
+  // Preload the next image so it is ready before the transition starts.
   useEffect(() => {
     const nextPhoto = photos[(index + 1) % photos.length];
     if (/\.(?:tif|tiff)(?:$|[?#])/i.test(nextPhoto.src)) return;
@@ -29,15 +30,16 @@ export default function Slideshow() {
   }, [index]);
 
   const goTo = useCallback(
-    (i) => {
+    (i, movement = 1) => {
       setPrevIndex(index);
+      setDirection(movement);
       setIndex(((i % photos.length) + photos.length) % photos.length);
     },
     [index]
   );
 
-  const next = useCallback(() => goTo(index + 1), [goTo, index]);
-  const prev = useCallback(() => goTo(index - 1), [goTo, index]);
+  const next = useCallback(() => goTo(index + 1, 1), [goTo, index]);
+  const prev = useCallback(() => goTo(index - 1, -1), [goTo, index]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -91,10 +93,15 @@ export default function Slideshow() {
     <div className="slideshow">
       <div className="stage">
         {prevIndex !== null && (
-          <PhotoImage className="slide fade-out" src={photos[prevIndex].src} alt="" aria-hidden="true" />
+          <PhotoImage
+            className={`slide slide-exit-${direction > 0 ? "forward" : "backward"}`}
+            src={photos[prevIndex].src}
+            alt=""
+            aria-hidden="true"
+          />
         )}
         <PhotoImage
-          className="slide fade-in"
+          className={`slide slide-enter-${direction > 0 ? "forward" : "backward"}`}
           key={photos[index].src}
           src={photos[index].src}
           alt={photos[index].alt}
