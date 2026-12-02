@@ -1,0 +1,597 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: #fff;
+  color: #0a0a0a;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px;
+  pointer-events: none;
+}
+
+.navbar a {
+  color: #000;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.nav-brand {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Hamburger button — hidden on desktop */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 60;
+  pointer-events: auto;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #000;
+  transition: transform 0.3s ease;
+}
+
+/* X (close) state */
+.nav-open .nav-toggle-bar:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.nav-open .nav-toggle-bar:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* ---------- Slideshow / Overview ---------- */
+.slideshow {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide {
+  max-width: 88vw;
+  max-height: 82vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* FIX: never let stage images stretch fullscreen */
+.slideshow .stage img {
+  max-width: 88vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.fade-in {
+  animation: fadeIn 0.7s ease both;
+}
+
+.fade-out {
+  animation: fadeOut 0.7s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.slide-toolbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.slide-toolbar > * {
+  pointer-events: auto;
+}
+
+.tool-btn {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.tool-btn:hover {
+  opacity: 1;
+}
+
+.grid-toggle {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.counter {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  opacity: 0.75;
+}
+
+/* ---------- Home grid ---------- */
+.home-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  padding: 90px 28px 100px;
+  background: #fff;
+}
+
+.grid-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  columns: 3 300px;
+  column-gap: 14px;
+}
+
+.grid-inner img {
+  width: 100%;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.grid-inner img:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Overview page ---------- */
+.overview-page {
+  min-height: 100vh;
+  padding: 90px 24px 60px;
+  background: #fff;
+}
+
+.overview-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  columns: 3 300px;
+  column-gap: 12px;
+}
+
+.overview-grid img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  break-inside: avoid;
+  cursor: pointer;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+.overview-grid img:hover {
+  opacity: 0.85;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  animation: fadeIn 0.25s ease;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.lb-close,
+.lb-arrow {
+  position: fixed;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 32px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.lb-close:hover,
+.lb-arrow:hover {
+  opacity: 1;
+}
+
+.lb-close {
+  top: 10px;
+  right: 20px;
+}
+
+.lb-arrow {
+  top: 50%;
+  font-size: 48px;
+  transform: translateY(-50%);
+}
+
+.lb-left {
+  left: 10px;
+}
+
+.lb-right {
+  right: 10px;
+}
+
+.lb-counter {
+  position: fixed;
+  right: 24px;
+  bottom: 16px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* ---------- About page ---------- */
+.about-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+.about-photo {
+  flex: 0 0 340px;
+}
+
+.about-photo img {
+  width: 100%;
+  filter: grayscale(20%);
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h1 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-tagline {
+  margin-bottom: 32px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 300;
+  opacity: 0.85;
+}
+
+.about-text em {
+  font-style: italic;
+}
+
+.about-contact {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-email {
+  display: inline-block;
+  width: fit-content;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  color: #000;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.about-email:hover {
+  border-color: #000;
+  opacity: 1;
+}
+
+/* ---------- Newsletter ---------- */
+.newsletter {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.newsletter h2 {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.newsletter-input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.newsletter-input:focus {
+  border-color: rgba(0, 0, 0, 0.7);
+}
+
+.newsletter-btn {
+  padding: 12px 22px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.newsletter-btn:hover {
+  opacity: 1;
+  border-color: #000;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: fixed;
+  right: 24px;
+  bottom: 18px;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.site-footer p {
+  color: #000;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 16px;
+  }
+
+  /* Show hamburger */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Small dropdown panel instead of fullscreen */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: 16px;
+    left: auto;
+    bottom: auto;
+    z-index: 55;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 28px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .nav-links a::after {
+    bottom: -2px;
+  }
+
+  .nav-links-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Toolbar sits ABOVE the footer */
+  .slide-toolbar {
+    bottom: 52px;
+    gap: 10px;
+  }
+
+  /* Slides fit within mobile viewport too */
+  .slide,
+  .slideshow .stage img {
+    max-width: 92vw;
+    max-height: 70vh;
+  }
+
+  .overview-page {
+    padding: 76px 12px 40px;
+  }
+
+  .overview-grid {
+    columns: 1;
+  }
+
+  .overview-grid img {
+    height: auto;
+    margin-bottom: 12px;
+  }
+
+  .about-container {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-photo {
+    flex: none;
+    max-width: 280px;
+  }
+
+  .about-page {
+    align-items: flex-start;
+    padding: 90px 16px 60px;
+  }
+
+  /* Copyright pinned to the very bottom, centered */
+  .site-footer {
+    right: 0;
+    left: 0;
+    bottom: 12px;
+    text-align: center;
+  }
+
+  .site-footer p {
+    font-size: 8px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+}
