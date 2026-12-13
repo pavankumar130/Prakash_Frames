@@ -366,6 +366,7 @@ img {
 /* ---------- About page ---------- */
 .about-page {
   min-height: 100vh;
+  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -395,9 +396,10 @@ img {
 
 .about-text h1 {
   margin-bottom: 8px;
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -447,66 +449,33 @@ img {
   opacity: 1;
 }
 
-/* ---------- Newsletter ---------- */
-.newsletter {
+.selected-clients {
   margin-top: 40px;
   padding-top: 32px;
   border-top: 1px solid rgba(0, 0, 0, 0.15);
 }
 
-.newsletter h2 {
+.selected-clients h2 {
   margin-bottom: 16px;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.newsletter-form {
+.selected-clients ul {
   display: flex;
-  gap: 10px;
-  max-width: 420px;
-}
-
-.newsletter-input {
-  flex: 1;
-  padding: 12px 14px;
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  background: transparent;
-  color: #000;
-  font-family: inherit;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  outline: none;
-  transition: border-color 0.25s ease;
-}
-
-.newsletter-input::placeholder {
-  color: rgba(0, 0, 0, 0.4);
-}
-
-.newsletter-input:focus {
-  border-color: rgba(0, 0, 0, 0.7);
-}
-
-.newsletter-btn {
-  padding: 12px 22px;
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  background: transparent;
-  color: #000;
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  cursor: pointer;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
   opacity: 0.85;
-  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-}
-
-.newsletter-btn:hover {
-  opacity: 1;
-  border-color: #000;
-  background: rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- Footer ---------- */
@@ -624,7 +593,4 @@ img {
     font-size: 8px;
   }
 
-  .newsletter-form {
-    flex-direction: column;
-  }
 }

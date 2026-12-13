@@ -1,5 +1,5 @@
 import React from "react";
-import profileImg from "../images/Profile.avif";
+import profileImg from "../images/Profile.jpg";
 
 export default function About() {
   return (
@@ -23,8 +23,8 @@ export default function About() {
           </p>
 
           <div className="about-contact">
-            <a href="mailto:theserwedding@gmail.com" className="about-email">
-              theserwedding@gmail.com
+            <a href="mailto:theserfilmphoto@gmail.com" className="about-email">
+              theserfilmphoto@gmail.com
             </a>
             <a
               href="https://www.instagram.com/theserphoto"
@@ -39,23 +39,15 @@ export default function About() {
             </a>
           </div>
 
-          {/* Newsletter */}
-          <div className="newsletter">
-            <h2>Subscribe to my newsletter</h2>
-            <form
-              className="newsletter-form"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="newsletter-input"
-                required
-              />
-              <button type="submit" className="newsletter-btn">
-                Sign Up
-              </button>
-            </form>
+          <div className="selected-clients">
+            <h2>Selected clients</h2>
+            <ul>
+              <li>Archana Rao — 2024</li>
+              <li>Tejas Harish — 2024</li>
+              <li>Ithi official — 2023</li>
+              <li>Raamz — 2023</li>
+              <li>Thirty pieces — 2026</li>
+            </ul>
           </div>
         </div>
       </div>
